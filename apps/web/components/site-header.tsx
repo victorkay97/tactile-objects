@@ -15,6 +15,7 @@ export function SiteHeader() {
           <Link href="/docs">Docs</Link>
           <Link href="/components">Components</Link>
           <Link href="/playground">Playground</Link>
+          <Link href="/experiences">Experiences</Link>
         </nav>
         <div className="ref-nav-actions">
           <SiteSearch />
@@ -30,6 +31,7 @@ export function SiteHeader() {
               <Link href="/docs">Docs</Link>
               <Link href="/components">Components</Link>
               <Link href="/playground">Playground</Link>
+          <Link href="/experiences">Experiences</Link>
               <Link href="/about">About</Link>
               <a href="https://github.com/victorkay97/tactile-objects" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </nav>

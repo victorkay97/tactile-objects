@@ -1,0 +1,11 @@
+"use client";
+import {create} from "zustand";
+import {persist,createJSONStorage} from "zustand/middleware";
+export const objectIds=["folder","envelope","journal","sticky","photos"] as const;
+export type ObjectId=typeof objectIds[number];
+export type Point={x:number;y:number};
+export const initialPositions:Record<ObjectId,Point>={folder:{x:0,y:0},envelope:{x:0,y:0},journal:{x:0,y:0},sticky:{x:0,y:0},photos:{x:0,y:0}};
+type Data={positions:Record<ObjectId,Point>;envelopeOpen:boolean;letterLifted:boolean;journalOpen:boolean;spread:number;noteDetached:boolean;folderOpen:boolean;document:number;photo:number;photoLifted:boolean;edits:Record<string,string>;sound:boolean};
+type DeskState=Data&{update:(p:Partial<Data>)=>void;move:(id:ObjectId,point:Point)=>void;edit:(key:string,value:string)=>void;reset:()=>void};
+const defaults=():Data=>({positions:{...initialPositions},envelopeOpen:false,letterLifted:false,journalOpen:false,spread:0,noteDetached:false,folderOpen:false,document:-1,photo:0,photoLifted:false,edits:{},sound:false});
+export const useDesk=create<DeskState>()(persist((set)=>({...defaults(),update:p=>set(p),move:(id,point)=>set(s=>({positions:{...s.positions,[id]:point}})),edit:(key,value)=>set(s=>({edits:{...s.edits,[key]:value}})),reset:()=>set(s=>({...defaults(),sound:s.sound}))}),{name:"form-living-desk-v1",version:1,storage:createJSONStorage(()=>localStorage),skipHydration:true}));
