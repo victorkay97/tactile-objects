@@ -1,0 +1,25 @@
+name: Living Desk verification
+on:
+  pull_request:
+    branches: [main, design/canvasui-clean-landing-20261102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable
+      - run: corepack pnpm install --no-frozen-lockfile
+      - run: corepack pnpm --filter @tactile/objects build
+      - run: corepack pnpm typecheck
+      - run: corepack pnpm --filter @tactile/objects test
+      - run: corepack pnpm --filter @tactile/web build
+      - run: corepack pnpm --filter @tactile/web exec playwright install --with-deps chromium
+      - run: corepack pnpm --filter @tactile/web test:living-desk

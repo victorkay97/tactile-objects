@@ -6,19 +6,23 @@
     "dev": "next dev",
     "build": "node scripts/check-typography.mjs && node scripts/check-theme.mjs && next build",
     "typecheck": "tsc --noEmit",
-    "check:typography": "node scripts/check-typography.mjs"
+    "check:typography": "node scripts/check-typography.mjs",
+    "test:living-desk": "playwright test"
   },
   "dependencies": {
     "@tactile/objects": "workspace:*",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@mingcute/react": "3.0.2"
+    "@mingcute/react": "3.0.2",
+    "motion": "14.14.0",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "@playwright/test": "^1.56.0"
   }
 }

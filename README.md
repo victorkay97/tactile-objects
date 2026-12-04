@@ -99,3 +99,9 @@ MingCute Core Regular icons are centralized in `apps/web/components/ui/icons.ts`
 
 The homepage enters with a short, one-time, staggered text reveal. Journal pages turn, Polaroid photos develop/flip, and Sticky Notes peel/pin/drag. The hero shelf is a navigation surface and never pretends to simulate physics. Animations respect reduced-motion preferences, and the page no longer runs a perpetual flying plane.
 \n## Current preview restriction\n\nThe feature branch is ready for a fresh Vercel preview, but Vercel reported the free team's daily deployment limit on October 27, 2026. The newest site changes have not yet passed a complete Next.js deployment; do not treat earlier preview URLs as including the new three objects. The package build and 23 automated component tests passed in the last available deployment run.\n
+
+## Experimental experiences
+
+The existing component catalog and documentation are unchanged. A separate experimental experience at `/experiences/living-desk` adds Motion-powered stationery, real pointer gestures, local Zustand persistence and optional synthesized sounds. `/experiences/motion-playground` exposes live spring parameters. New experimental objects live in `apps/web/experiments/living-desk` so the existing library API is not changed before review. Original web textures and photos are in `apps/web/public/assets/living-desk`.
+
+Run locally from the monorepo root: `corepack pnpm install --no-frozen-lockfile` then `corepack pnpm dev`. Browser tests: `corepack pnpm --filter @tactile/web exec playwright install chromium`, then `corepack pnpm --filter @tactile/web test:living-desk`. Build the existing object package first. The workspace is an approximation of the original Figma design; live browser verification and a reproducible lockfile are required before production.
