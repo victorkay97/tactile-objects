@@ -30,6 +30,6 @@ export function LivingDesk(){
  <div className="mat-seam"/><span className="desk-pencil" aria-hidden="true"/><span className="desk-clip" aria-hidden="true"/>
  {ready&&objectIds.map(id=>{const m=meta[id],active=focus===id;let layout=m.layout;if(focus){if(active)layout={left:"50%",top:id==="envelope"?"58%":"48%",scale:id==="journal"?1.08:1.32,rotation:0};else{const i=objectIds.filter(o=>o!==focus).indexOf(id);layout={left:side[i][0],top:side[i][1],scale:id==="journal"?.42:.47,rotation:0}}}
  return <DraggableObject key={id} id={id} label={m.label} caption={m.caption} width={m.width} height={m.height} active={active} focused={!!focus} layout={layout} position={s.positions[id]??{x:0,y:0}} onMove={p=>s.move(id,p)} onSelect={()=>{setFocus(id);sound("tap")}} constraints={desk}>{artwork(id,active)}</DraggableObject>})}
- {focus&&<motion.div className="desk-focusbar" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}><span>{meta[focus].hint}</span><button className="pill dark" onClick={()=>{setFocus(null);sound("tap")}}>Put back</button></motion.div>}
+ {focus&&<motion.div className="desk-focusbar" style={{x:"-50%"}} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}><span>{meta[focus].hint}</span><button className="pill dark" onClick={()=>{setFocus(null);sound("tap")}}>Put back</button></motion.div>}
  </div></div><footer className="desk-footer"><span>FIVE OBJECTS / ONE SPACE</span><span>DRAG TO REARRANGE · CLICK TO EXPLORE · ESC TO PUT BACK</span></footer></main></MotionConfig>
 }
